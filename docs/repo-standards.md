@@ -1,0 +1,66 @@
+# Repository standards
+
+What every repository in this organisation is expected to have. Written down so
+that a gap is visible rather than discovered.
+
+## Branch protection
+
+The default branch is protected by the organisation ruleset `Baseline
+protection`, which applies to every repository including ones created later:
+
+- cannot be deleted
+- cannot be force-pushed
+- changes require a pull request (`required_approving_review_count: 0`)
+
+There are no bypass actors. The organisation owner is subject to these rules.
+
+## Required status checks
+
+Set per repository, because CI job names differ. A job reports its `name:` if it
+has one, otherwise its job id.
+
+| Repo | Contexts |
+| --- | --- |
+| `visco-sync` | `Frontend`, `Backend`, `MCP`, `Audit` |
+| `visco-rsvp` | `backend`, `frontend`, `audit` |
+| `ovino` | `Theme logic`, `Manifest matches vendored files` |
+| `visco-lab` | `backend`, `frontend`, `audit` |
+
+Adding a CI job without adding it here produces a job that runs and gates
+nothing.
+
+## Secret scanning
+
+Every repository calls the reusable workflow:
+
+```yaml
+jobs:
+  scan:
+    uses: visco-horeca/.github/.github/workflows/secret-scan.yml@master
+```
+
+Not a required status check. See `CONTRIBUTING.md` for why.
+
+## Dependencies
+
+Dependabot, grouped per workspace, weekly on Monday 06:00 Europe/Amsterdam.
+Major bumps are excluded from the groups so each arrives alone.
+
+`npm audit --omit=dev --audit-level=high` blocks per workspace; the full-tree
+audit is advisory.
+
+## Inherited files
+
+`SECURITY.md`, `CONTRIBUTING.md` and the issue and pull request templates are
+not present in individual repositories. GitHub inherits them from the public
+`visco-horeca/.github` repository. A repository only needs its own copy if it
+needs to differ.
+
+## Known gaps
+
+- No linter. No repository has an ESLint config; introducing one is a refactor
+  with its own plan, not a rule to switch on.
+- No `CODEOWNERS`. Meaningless with one committer; add it alongside the move to
+  one required approval.
+- Node versions differ (22 on `visco-sync` and `visco-rsvp`, 26 on
+  `visco-lab`). Each matches its own Dockerfile.

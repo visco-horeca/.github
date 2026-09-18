@@ -1,0 +1,33 @@
+name: Bug report
+description: Something behaves incorrectly
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Where
+      description: Which environment, and which revision if you know it.
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: >
+        Do not paste credentials, tokens or customer data. For a security
+        problem, use the Security tab instead of this form.
