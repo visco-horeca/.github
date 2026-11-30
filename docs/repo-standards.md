@@ -56,6 +56,23 @@ not present in individual repositories. GitHub inherits them from the public
 `visco-horeca/.github` repository. A repository only needs its own copy if it
 needs to differ.
 
+## Labels
+
+Every repository with issues enabled carries `follow-up`, colour `5319e7`,
+described as "Left behind by earlier work, not yet picked up". `AGENTS.md` tells
+an agent to label leftover work with it, and `gh issue create` fails outright on
+a label it cannot find, discarding the body it had drafted.
+
+GitHub has no organisation-level default labels, and creating a repository from
+a template copies files but not labels, so this is set per repository:
+
+```
+gh label create follow-up --repo visco-horeca/<repo> --color 5319e7 \
+  --description "Left behind by earlier work, not yet picked up"
+```
+
+`visco-repo-template` has issues disabled and therefore has no labels at all.
+
 ## Known gaps
 
 - No linter. No repository has an ESLint config; introducing one is a refactor
