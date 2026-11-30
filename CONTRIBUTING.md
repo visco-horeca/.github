@@ -1,5 +1,54 @@
 # Contributing
 
+## If you do not have write access
+
+Open an issue. That is the contribution path for everyone outside the
+committers, and it is the useful one: a good issue describes something only you
+saw, while a patch still has to be read, tested and maintained by someone who
+knows the repository.
+
+Do not open pull requests. Private repositories here cannot be forked and
+`master` takes no direct pushes, so there is nowhere for one to come from. If
+you think a change is small enough that you could write it yourself, say so in
+the issue and wait for an answer.
+
+One issue per problem. Two problems in one issue means one of them is forgotten
+when the other is closed.
+
+Use the forms. A bug report needs what you saw, what you expected instead, and
+the steps that got you there. A feature request needs the situation that is
+hard today, described before any solution. Blank issues are turned off
+deliberately.
+
+Name the repository and the environment. An issue filed against the wrong
+repository costs more to route than it did to write.
+
+Keep credentials, tokens, customer data and guest data out of issues. A token
+pasted into an issue has to be rotated even after the issue is deleted. For a
+security problem, use private vulnerability reporting through the Security tab
+rather than an issue.
+
+## Issues written with an AI assistant
+
+Using one is fine. Two things go wrong with the output, and both are yours to
+catch before you file.
+
+Accuracy. An assistant will describe behaviour it never observed, name files
+that do not exist and invent plausible error messages. Report what you saw
+yourself, and when you are passing on something the assistant told you, say so.
+
+Length. A generated issue runs several screens and buries the one fact that
+matters. Cut it back to what you saw, what you expected and where. Leave out a
+generated explanation of the cause: a confident wrong diagnosis takes longer to
+unpick than no diagnosis.
+
+Do not attach generated patches, diffs or rewritten files unless someone asked
+for them. They look like finished work, and reading one takes longer than
+writing the change.
+
+"The nightly sync failed twice this week and I do not know why" is a usable
+issue. "The sync layer is fundamentally broken" is not, unless you can show it.
+
 ## Branches and pull requests
 
 The default branch is `master` and it is protected: no direct pushes, no
