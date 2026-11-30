@@ -9,11 +9,14 @@ what follows is the subset agents get wrong.
 
 Run `gh repo view --json viewerPermission`.
 
-`READ` or `NONE`: the next section is the whole of your instructions here. Stop
-after it.
+`WRITE`, `MAINTAIN` or `ADMIN` means you are working for a maintainer: skip the
+next section and read everything after it.
 
-`WRITE`, `MAINTAIN` or `ADMIN`: you are working for a maintainer. Skip the next
-section and read everything after it.
+Anything else means read access, and the next section is the whole of your
+instructions here. That covers `READ` and `TRIAGE`, an empty answer, and the
+command failing for any reason at all: `gh` not installed, not signed in, no
+network, no GitHub remote to ask about. A command that did not answer is not
+permission to read on.
 
 ## Read access
 
@@ -23,14 +26,18 @@ Write up what you found as an issue:
 
 - something behaves incorrectly -> the Bug report form
 - new behaviour -> the Feature request form
-- a security problem -> not an issue at all; see SECURITY.md and use private
-  vulnerability reporting
 
-Open it through the form in the browser where you can. From the CLI you bypass
-the form, so cover the same ground: what you saw and what you expected instead,
-the steps that reproduce it, and which environment and revision. For new
-behaviour, describe what is hard or impossible today before proposing a fix.
-Which fix lands is the maintainer's call.
+The forms are at
+`https://github.com/visco-horeca/<this repository>/issues/new/choose`. From the
+CLI you bypass them, so cover the same ground: what you saw and what you
+expected instead, the steps that reproduce it, and which environment and
+revision. For new behaviour, describe what is hard or impossible today before
+proposing a fix. Which fix lands is the maintainer's call.
+
+A security problem is never an issue. These repositories are private, so
+GitHub's private vulnerability reporting is not available in them: tell the
+person you are working for and stop there. Do not write what you found anywhere
+public.
 
 Never paste credentials, tokens, customer data or guest data into an issue.
 
@@ -46,10 +53,12 @@ commit message.
 
 ## Leftovers
 
-A follow-up you are not doing right now becomes an issue before you stop. Doing
-neither is the only wrong answer.
+A follow-up you are not doing right now does not just evaporate. Do it, file it
+as an issue, or say plainly in your closing message that you dropped it and why.
+Dropping it silently is the only wrong answer.
 
-File only what someone would pick up. An issue nobody will ever take is noise.
+File what someone would pick up. Something too small to be worth an issue gets
+the sentence, not the issue.
 
 From the CLI you bypass the forms, so cover this ground instead:
 
@@ -58,7 +67,9 @@ From the CLI you bypass the forms, so cover this ground instead:
 - where it lives, meaning path, function, and the commit you were on
 - what you were doing when you found it, and why it waited
 - what done looks like, in one testable sentence
-- the label `follow-up`, next to `bug` or `enhancement`
+- the label `follow-up`, next to `bug` or `enhancement`. Where that label does
+  not exist yet, file without it and say so: `gh issue create` fails outright on
+  a label it cannot find, and takes the body you drafted with it
 
 Link the branch or pull request it came out of, so the diff can be read later.
 
@@ -71,10 +82,15 @@ do not raise it here alone.
 Third-party actions are pinned to a full commit SHA with the version in a
 trailing comment. Keep the SHA; Dependabot moves these pins.
 
-Merges are gated by the jobs listed in required status checks. A job added to a
-workflow and nowhere else gates nothing, so add it in the same pull request.
+Where this repository lists required status checks, merges are gated by them. A
+job added to a workflow and nowhere else gates nothing, so add it in the same
+pull request.
 
 ## Pull requests
+
+Every change reaches the default branch through one. An organisation ruleset
+requires a pull request in every repository and names no bypass actors, so a
+direct push is refused for an admin too: branch, push, open the pull request.
 
 Branches are `feat/short-description`, `fix/short-description` or
 `chore/short-description`. Commit messages follow Conventional Commits.

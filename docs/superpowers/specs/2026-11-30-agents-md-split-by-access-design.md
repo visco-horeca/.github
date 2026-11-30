@@ -36,7 +36,7 @@ labelling convention can be set before anything accumulates under the old rules.
 - A maintainer agent is not gated before starting work.
 - A follow-up or leftover the owner does not do immediately becomes an issue
   that can be judged and fixed cold, weeks later.
-- All twelve copies of the file stay byte-identical.
+- All eleven installed copies of the file stay byte-identical.
 
 ## Non-goals
 
