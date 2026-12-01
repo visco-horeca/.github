@@ -43,35 +43,32 @@ Never paste credentials, tokens, customer data or guest data into an issue.
 
 ## Scope
 
-Change what you set out to change and leave the rest alone. No renames in
-passing, no reformatting of files you had no other reason to touch, no reordered
-imports, no dependency bumps as a side effect. This keeps a diff readable, which
-is not the same as keeping it small.
+A real problem you find on the way is yours; see Leftovers. Tidiness is not a
+problem. No renames in passing, no reformatting of files you had no other reason
+to touch, no reordered imports, no dependency bumps as a side effect. This keeps
+a diff readable, which is not the same as keeping it small.
 
 Say when you add a dependency, with the reason, in the pull request or the
 commit message.
 
 ## Leftovers
 
-A follow-up you are not doing right now does not just evaporate. Do it, file it
-as an issue, or say plainly in your closing message that you dropped it and why.
-Dropping it silently is the only wrong answer.
+Something you notice while working that you can fix in the same breath: fix it.
+You are already in the file and you already understand it, and that is the
+cheapest this will ever be.
 
-File what someone would pick up. Something too small to be worth an issue gets
-the sentence, not the issue.
-
-From the CLI you bypass the forms, so cover this ground instead:
+Everything else becomes an issue. Not worth doing now is exactly what an issue
+is for, and it needs enough that it can be judged without you there:
 
 - a title naming the thing and the symptom: `sync retries forever when the Exact
   token expires`, not `fix sync`
-- where it lives, meaning path, function, and the commit you were on
-- what you were doing when you found it, and why it waited
-- what done looks like, in one testable sentence
-- the label `follow-up`, next to `bug` or `enhancement`. Where that label does
-  not exist yet, file without it and say so: `gh issue create` fails outright on
-  a label it cannot find, and takes the body you drafted with it
+- the path, and the commit or pull request you were on
+- what done looks like, in one sentence
+- the label `follow-up`. Where that label does not exist, file without it and
+  say so: `gh issue create` fails outright on a label it cannot find, and takes
+  the body you drafted with it
 
-Link the branch or pull request it came out of, so the diff can be read later.
+Too small to be worth either: say so in your closing message and move on.
 
 ## Things that look untidy and are deliberate
 
