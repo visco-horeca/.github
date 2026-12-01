@@ -56,6 +56,20 @@ not present in individual repositories. GitHub inherits them from the public
 `visco-horeca/.github` repository. A repository only needs its own copy if it
 needs to differ.
 
+## Agent instructions
+
+Every private repository carries `AGENTS.md`, identical in all of them, with
+`CLAUDE.md` as a one-line pointer to it. It is not inherited: a copy lives in
+each repository, so a change has to be pushed to all of them and the copies are
+verified by git blob sha rather than by eye.
+
+`rating-glance`, the only public repository, deliberately carries neither.
+`AGENTS.md` described internal arrangements — required status check names, which
+Dockerfile each Node version matches, how Dependabot moves action SHAs — none of
+it useful to an outside reader, and the two-audience version written for the rest
+of the estate tells a reader that these repositories are private, which is false
+there. See `docs/superpowers/specs/2026-11-30-agents-md-split-by-access-design.md`.
+
 ## Labels
 
 Every repository with issues enabled carries `follow-up`, colour `5319e7`,
