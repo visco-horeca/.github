@@ -138,7 +138,8 @@ can be filtered apart from reported bugs.
 
 ## Rollout
 
-Eleven repositories plus `.github` hold the same blob, `dcfc688`. The new file
+Eleven repositories plus `.github` held the same blob, `dcfc688`, as did
+`rating-glance` before its copy was removed. The new file
 goes to `.github` and `visco-repo-template` first, then to nine more, so every
 copy ends on the same new sha,
 `5758bf61ef2e27109b7bcd8de0f65be2d9bf95f1`: `visco-pulse`, `visco-sync`,
@@ -147,9 +148,13 @@ copy ends on the same new sha,
 
 Two repositories are excluded by decision:
 
-- `rating-glance` is public. Everyone who reads it is an outside contributor, so
-  the strict file is the right one to leave facing them. It keeps blob
-  `dcfc688` unchanged, and the split-by-access version is not installed there.
+- `rating-glance` is public and gets no agent instructions file at all. The
+  split-by-access version is wrong there, since it tells a reader these
+  repositories are private and that private vulnerability reporting is
+  unavailable, both false for a public repository; and the strict file it had
+  described internal arrangements — required check names, Dockerfile Node pins,
+  how Dependabot moves action SHAs — in a public place, with nothing in it for
+  an outside reader. `AGENTS.md` and `CLAUDE.md` were removed from it instead.
 - `visco-website` is empty and gets nothing. It is not initialised by this
   change.
 
