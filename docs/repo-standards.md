@@ -17,17 +17,31 @@ There are no bypass actors. The organisation owner is subject to these rules.
 ## Required status checks
 
 Set per repository, because CI job names differ. A job reports its `name:` if it
-has one, otherwise its job id.
+has one, otherwise its job id. Measured 1 December 2026 from each repository's
+rulesets and classic branch protection.
 
-| Repo | Contexts |
-| --- | --- |
-| `visco-sync` | `Frontend`, `Backend`, `MCP`, `Audit` |
-| `visco-rsvp` | `backend`, `frontend`, `audit` |
-| `ovino` | `Theme logic`, `Manifest matches vendored files` |
-| `visco-lab` | `backend`, `frontend`, `audit` |
+| Repo | Contexts | Set in |
+| --- | --- | --- |
+| `visco-sync` | `Frontend`, `Backend`, `MCP` | ruleset and classic |
+| `visco-rsvp` | `backend`, `frontend`, `audit` | ruleset |
+| `visco-move` | `Backend tests`, `Frontend tests`, `Backend image builds` | ruleset |
+| `ovino` | `Theme logic`, `Manifest matches vendored files` | ruleset |
+| `visco-lab` | `backend`, `frontend` | ruleset and classic |
+| `visco-design` | `test` | ruleset |
+| `visco-analytics` | `test` | ruleset |
+| `visco-brand` | `build` | classic only |
+| `visco-pulse`, `visco-repo-template`, `.github` | none | — |
 
 Adding a CI job without adding it here produces a job that runs and gates
 nothing.
+
+The reverse is worth knowing too: a job that is red and is not in this table
+blocks nothing. `visco-sync` runs `Audit` and `visco-rsvp` requires its own
+`audit`, which look alike and are not. Read the table before concluding that a
+red check is what is holding a pull request.
+
+A repository with no required contexts is not unprotected. The organisation
+ruleset still requires a pull request on its default branch.
 
 ## Secret scanning
 
