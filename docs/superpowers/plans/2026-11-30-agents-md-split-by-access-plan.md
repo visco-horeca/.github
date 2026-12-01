@@ -28,8 +28,9 @@ GitHub Contents API, GitHub Issues labels API.
 - The current blob in all twelve repositories is
   `dcfc688fb563670bf9068c676bfb2b73e954c111`. A Contents API update must pass
   the sha it is replacing.
-- `rating-glance` keeps `dcfc688fb563670bf9068c676bfb2b73e954c111`. It is not
-  touched by any task.
+- `rating-glance` is public and ends with no agent instructions file: `AGENTS.md`
+  and `CLAUDE.md` were removed from it rather than updated. It is not touched by
+  Tasks 1 to 3.
 - `visco-website` is empty and is not initialised by this change.
 - `CLAUDE.md` is a one-line pointer to `AGENTS.md` in every repository and does
   not change.
