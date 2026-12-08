@@ -30,4 +30,7 @@ body:
     attributes:
       value: >
         Do not paste credentials, tokens or customer data. For a security
-        problem, use the Security tab instead of this form.
+        problem, do not use this form and do not open an issue: email
+        it@viscohoreca.nl. Most repositories here are private, where GitHub's
+        private vulnerability reporting is unavailable, so there is no Security
+        tab to report through.
