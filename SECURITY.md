@@ -2,11 +2,17 @@
 
 ## Reporting a vulnerability
 
-Do not open a public issue for a security problem.
+Do not open an issue for a security problem, public or private.
 
-Report it through GitHub's private vulnerability reporting on the affected
-repository — the **Security** tab, then **Report a vulnerability**. If that is
-unavailable to you, email it@viscohoreca.nl.
+Email it@viscohoreca.nl.
+
+Most repositories in this organisation are private. GitHub's private
+vulnerability reporting is not available in a private repository, so those
+repositories have nothing to report through: the **Security** tab offers no
+**Report a vulnerability** there. Email is the route that works everywhere.
+
+On a public repository, private vulnerability reporting through the **Security**
+tab is also fine if you prefer it.
 
 Please include what you found, the steps to reproduce it, and what an attacker
 could do with it. You will get an acknowledgement within five working days.
